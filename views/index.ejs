@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - <%= pageTitle %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#10003;</span>
+        <span class="brand-text">Assignment Manager<span>Student dashboard</span></span>
+      </div>
+      <nav class="menu" aria-label="Main navigation">
+        <span class="menu-label">Menu</span>
+        <a href="/assignments" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+        <a href="/assignments/add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Assignment</a>
+      </nav>
+      <div class="sidebar-foot">
+        <strong>Group M</strong>
+        Web Technologies project — add, edit and complete your assignments in one place.
+      </div>
+    </aside>
+
+    <!-- Main area: header, content and footer -->
+    <div class="main">
+      <header class="page-header">
+        <div>
+          <h1>Your assignments</h1>
+          <p>Everything due, done and overdue — written down in your notebook.</p>
+          <span class="date-chip"><span class="dot" aria-hidden="true"></span>Today is <%= today %></span>
+        </div>
+        <div class="header-actions">
+          <a href="/assignments/add" class="btn btn-primary">+ Add Assignment</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <%
+          const pct = stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
+          const filterTitles = { all: "All Assignments", pending: "Pending Assignments", completed: "Completed Assignments", overdue: "Overdue Assignments" };
+          // One steady colour per subject, so the same subject always looks the same.
+          function subjectClass(name) {
+            let h = 0;
+            for (let i = 0; i < name.length; i++) { h = (h + name.charCodeAt(i)) % 6; }
+            return "subject-" + h;
+          }
+        %>
+
+        <!-- Statistics -->
+        <section class="stats" aria-label="Assignment statistics">
+          <article class="stat-card stat-total">
+            <div class="stat-top">
+              <div>
+                <span class="stat-number" id="stat-total"><%= stats.total %></span>
+                <span class="stat-label">Total assignments</span>
+              </div>
+              <span class="stat-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            </div>
+            <span class="stat-sub">Across all subjects</span>
+          </article>
+          <article class="stat-card stat-completed">
+            <div class="stat-top">
+              <div>
+                <span class="stat-number" id="stat-completed"><%= stats.completed %></span>
+                <span class="stat-label">Completed</span>
+              </div>
+              <span class="stat-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            </div>
+            <span class="stat-sub"><%= pct %>% done — nice work</span>
+          </article>
+          <article class="stat-card stat-pending">
+            <div class="stat-top">
+              <div>
+                <span class="stat-number" id="stat-pending"><%= stats.pending %></span>
+                <span class="stat-label">Pending</span>
+              </div>
+              <span class="stat-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            </div>
+            <span class="stat-sub">Still to do</span>
+          </article>
+          <article class="stat-card stat-overdue">
+            <div class="stat-top">
+              <div>
+                <span class="stat-number" id="stat-overdue"><%= stats.overdue %></span>
+                <span class="stat-label">Overdue</span>
+              </div>
+              <span class="stat-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+            </div>
+            <span class="stat-sub"><%= stats.overdue === 0 ? "Nothing late — keep it up" : "Needs attention first" %></span>
+          </article>
+        </section>
+
+        <!-- Completion progress -->
+        <section class="progress-card" aria-label="Completion progress">
+          <div class="progress-text">
+            <strong>Completion progress</strong>
+            <span><%= stats.completed %> of <%= stats.total %> assignments finished</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="<%= pct %>" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: <%= pct %>%"></div>
+          </div>
+          <span class="progress-pct"><%= pct %>%</span>
+        </section>
+
+        <!-- Filters + search -->
+        <div class="toolbar">
+          <nav class="filters" aria-label="Filter assignments">
+            <a href="/assignments" class="filter-pill <%= filter === 'all' ? 'active' : '' %>">All <span class="filter-count"><%= stats.total %></span></a>
+            <a href="/assignments?filter=pending" class="filter-pill <%= filter === 'pending' ? 'active' : '' %>">Pending <span class="filter-count"><%= stats.pending - stats.overdue %></span></a>
+            <a href="/assignments?filter=completed" class="filter-pill <%= filter === 'completed' ? 'active' : '' %>">Completed <span class="filter-count"><%= stats.completed %></span></a>
+            <a href="/assignments?filter=overdue" class="filter-pill <%= filter === 'overdue' ? 'active' : '' %>">Overdue <span class="filter-count"><%= stats.overdue %></span></a>
+          </nav>
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Search by title or subject…" aria-label="Search assignments by title or subject">
+          </div>
+        </div>
+
+        <!-- Assignments list — one ruled notebook page -->
+        <section class="card notebook-card">
+          <div class="card-head">
+            <h2><%= filterTitles[filter] || "All Assignments" %></h2>
+            <p id="visibleCount"><%= assignments.length %> shown</p>
+          </div>
+
+          <% if (assignments.length === 0) { %>
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <strong><%= filter === 'all' ? "No assignments yet" : "Nothing here" %></strong>
+              <p><%= filter === 'all' ? "Click “Add Assignment” to create your first one." : "No assignments match this filter. Try another view, or add a new assignment." %></p>
+              <% if (filter === 'all') { %>
+                <a href="/assignments/add" class="btn btn-primary">+ Add Assignment</a>
+              <% } else { %>
+                <a href="/assignments" class="btn btn-light">Show all assignments</a>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Description</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="assignmentRows">
+                  <% for (let i = 0; i < assignments.length; i++) { %>
+                    <%
+                      const a = assignments[i];
+                      const deadlineText = a.deadline.toISOString().slice(0, 10);
+                      let status = "Pending";
+                      if (a.completed) {
+                        status = "Completed";
+                      } else if (deadlineText < today) {
+                        status = "Overdue";
+                      }
+                      const daysLeft = Math.round((new Date(deadlineText + "T00:00:00Z") - new Date(today + "T00:00:00Z")) / 86400000);
+                      let deadlineNote = "";
+                      let deadlineNoteClass = "ok-note";
+                      if (a.completed) { deadlineNote = "Done"; }
+                      else if (daysLeft < 0) { deadlineNote = Math.abs(daysLeft) + (Math.abs(daysLeft) === 1 ? " day overdue" : " days overdue"); deadlineNoteClass = "overdue-note"; }
+                      else if (daysLeft === 0) { deadlineNote = "Due today"; deadlineNoteClass = "due-soon"; }
+                      else if (daysLeft === 1) { deadlineNote = "Due tomorrow"; deadlineNoteClass = "due-soon"; }
+                      else if (daysLeft <= 3) { deadlineNote = "Due in " + daysLeft + " days"; deadlineNoteClass = "due-soon"; }
+                      else { deadlineNote = "Due in " + daysLeft + " days"; }
+                    %>
+                    <tr data-search="<%= (a.title + ' ' + a.subject).toLowerCase() %>" class="<%= a.completed ? 'is-completed' : '' %>">
+                      <td class="assignment-title"><span class="cell-label">Title</span><span class="entry-no"><%= i + 1 %>.</span><%= a.title %></td>
+                      <td><span class="cell-label">Subject</span><span class="subject-badge <%= subjectClass(a.subject) %>"><%= a.subject %></span></td>
+                      <td class="description"><span class="cell-label">Description</span><% if (a.description) { %><%= a.description %><% } else { %><span class="muted">No description</span><% } %></td>
+                      <td class="nowrap"><span class="cell-label">Deadline</span><span class="deadline-date"><%= deadlineText %></span><span class="deadline-note <%= deadlineNoteClass %>"><%= deadlineNote %></span></td>
+                      <td class="nowrap"><span class="cell-label">Status</span><span class="status status-<%= status.toLowerCase() %>"><%= status %></span></td>
+                      <td>
+                        <div class="actions">
+                          <a href="/assignments/edit/<%= a._id %>" class="btn btn-small btn-grey">Edit</a>
+                          <% if (!a.completed) { %>
+                            <form action="/assignments/complete/<%= a._id %>" method="POST">
+                              <button type="submit" class="btn btn-small btn-green">Mark Completed</button>
+                            </form>
+                          <% } %>
+                          <form action="/assignments/delete/<%= a._id %>" method="POST" onsubmit="return confirm('Delete this assignment? This cannot be undone.');">
+                            <button type="submit" class="btn btn-small btn-red">Delete</button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="noResults" hidden>
+              <strong>No matches</strong>
+              <p>No assignment matches that search. Try a different title or subject.</p>
+            </div>
+          <% } %>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Web Engineering course project · Group M · Built with Node.js, Express, EJS and MongoDB. <span class="hand">— written in your notebook</span></p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Live search: filters the rows already on the page, by title or subject.
+    (function () {
+      var input = document.getElementById("searchInput");
+      var rows = document.querySelectorAll("#assignmentRows tr");
+      var count = document.getElementById("visibleCount");
+      var noResults = document.getElementById("noResults");
+      if (!input || !rows.length) return;
+      input.addEventListener("input", function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        rows.forEach(function (row) {
+          var match = !q || row.getAttribute("data-search").indexOf(q) !== -1;
+          row.classList.toggle("row-hidden", !match);
+          if (match) shown++;
+        });
+        if (count) count.textContent = shown + " shown";
+        if (noResults) noResults.hidden = shown !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>

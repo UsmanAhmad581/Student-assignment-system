@@ -1,0 +1,532 @@
+/* =====================================================
+   Student Assignment Management System — Stylesheet
+   Notebook / writing-paper theme.
+   Premium blue / purple identity, restyled as a notebook:
+   ruled lined paper, a red margin line, a spiral-bound
+   cover (sidebar), paper texture, and a handwriting
+   accent font for headings only.
+   No new libraries: plain CSS only, plus one optional
+   Google Font ("Caveat") with a system handwriting
+   fallback, so it still works fully offline.
+   Sections:
+   1. Variables
+   2. Base styles
+   3. Page layout (spiral-bound cover + desk)
+   4. Page header
+   5. Statistic cards + progress bar
+   6. Toolbar: filters + search
+   7. Notebook card, table, badges and status pills
+   8. Buttons
+   9. Forms (notepad page) and error messages
+   10. Footer
+   11. Responsive design
+   ===================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --blue: #3b5bdb;
+  --blue-dark: #2f49b0;
+  --blue-soft: #eef2ff;
+  --purple: #7048e8;
+  --purple-dark: #5a38c4;
+  --purple-soft: #f1edff;
+  --indigo-deep: #1d2452;
+  --green: #1f8a54;
+  --green-soft: #e6f6ee;
+  --red: #d63b3b;
+  --red-soft: #fdeeee;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --teal: #0f766e;
+  --teal-soft: #e0f2f1;
+  --pink: #be185d;
+  --pink-soft: #fce7f3;
+  --grey: #5f6577;
+
+  /* Notebook paper */
+  --paper: #fffdf4;
+  --paper-warm: #fdf8e7;
+  --paper-line: rgba(59, 91, 219, 0.16);
+  --paper-line-strong: rgba(59, 91, 219, 0.28);
+  --margin-red: rgba(214, 59, 59, 0.55);
+  --margin-red-soft: rgba(214, 59, 59, 0.28);
+  --ink: #232946;
+  --ink-soft: #2e3560;
+  --pencil: #4a4a6a;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --page-bg: #e9e6da;
+  --card-bg: var(--paper);
+  --line: #e6e8f2;
+  --line-soft: #eef0f7;
+
+  /* Handwriting accent — one web font, system fallback. */
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+
+  --radius: 16px;
+  --radius-small: 10px;
+  --shadow: 0 1px 2px rgba(23, 26, 46, 0.05), 0 4px 16px rgba(23, 26, 46, 0.06);
+  --shadow-hover: 0 2px 4px rgba(23, 26, 46, 0.06), 0 10px 28px rgba(59, 91, 219, 0.14);
+  --sidebar-width: 264px;
+}
+
+/* ---------- 2. Base styles ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  /* Desk under the notebook: warm, faintly textured. */
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(rgba(35, 41, 70, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
+/* Headings only: handwriting accent, in ink blue. */
+h1, h2, .hand { font-family: var(--hand); font-weight: 700; letter-spacing: 0; }
+p { margin: 0; }
+a { color: var(--blue); }
+
+/* ---------- 3. Page layout ---------- */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar = the notebook cover, spiral-bound on its right edge. */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: 28px 18px 20px;
+  color: #fff;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(112, 72, 232, 0.55) 0%, rgba(112, 72, 232, 0) 55%),
+    linear-gradient(180deg, #2b3a9e 0%, var(--blue) 38%, var(--purple) 100%);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+/* Spiral binding: a row of punched holes down the cover's edge. */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 10px; bottom: 0;
+  width: 14px;
+  background-image: radial-gradient(circle 5px at 7px 50%, rgba(255, 255, 255, 0.95) 4.5px, rgba(0, 0, 0, 0.28) 5px, transparent 6px);
+  background-size: 14px 34px;
+  background-repeat: repeat-y;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.sidebar { position: sticky; }
+
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
+.brand-mark {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  font-size: 22px; font-weight: 800; line-height: 1;
+}
+.brand-text { font-family: var(--hand); font-size: 24px; font-weight: 700; line-height: 1.1; }
+.brand-text span { display: block; margin-top: 2px; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.82); }
+
+.menu { display: flex; flex-direction: column; gap: 6px; }
+.menu-label {
+  padding: 0 12px 8px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.menu a {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 12px;
+  border-radius: var(--radius-small);
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.menu a svg { flex-shrink: 0; opacity: 0.92; }
+.menu a:hover { background-color: rgba(255, 255, 255, 0.16); transform: translateX(2px); }
+.menu a.active {
+  background-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.sidebar-foot {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--radius-small);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.88);
+}
+.sidebar-foot strong { display: block; font-family: var(--hand); font-size: 20px; color: #fff; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 28px 36px 24px; }
+.content { flex: 1; animation: fadeUp 0.35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- 4. Page header ---------- */
+.page-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+}
+.page-header h1 { font-size: 38px; font-weight: 700; color: var(--blue-dark); transform: rotate(-0.4deg); }
+.page-header p { margin-top: 5px; color: var(--muted); max-width: 640px; }
+.date-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 10px; padding: 6px 12px;
+  border-radius: 999px; background: var(--paper); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 13px; font-weight: 650; color: var(--ink);
+}
+.date-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- 5. Statistic cards + progress ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+/* Stat cards: index cards on the desk, with a tape strip on top. */
+.stat-card {
+  position: relative; overflow: hidden;
+  padding: 20px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px),
+    var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card::before {
+  content: ""; position: absolute; top: -2px; left: 50%;
+  width: 92px; height: 22px; transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(112, 72, 232, 0.16);
+  border-left: 1px dashed rgba(255, 255, 255, 0.7);
+  border-right: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+}
+.stat-card::after {
+  content: ""; position: absolute; right: -22px; top: -22px;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--blue-soft); opacity: 0.55;
+}
+.stat-card:hover { transform: translateY(-3px) rotate(-0.3deg); box-shadow: var(--shadow-hover); }
+.stat-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+.stat-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.stat-total .stat-icon { background: var(--blue-soft); color: var(--blue); }
+.stat-completed .stat-icon { background: var(--green-soft); color: var(--green); }
+.stat-pending .stat-icon { background: var(--purple-soft); color: var(--purple); }
+.stat-overdue .stat-icon { background: var(--red-soft); color: var(--red); }
+.stat-number { display: block; font-family: var(--hand); font-size: 40px; font-weight: 700; line-height: 1.05; }
+.stat-label { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.stat-sub { display: block; margin-top: 3px; font-size: 12.5px; color: var(--faint); }
+.stat-total .stat-number { color: var(--blue); }
+.stat-completed .stat-number { color: var(--green); }
+.stat-pending .stat-number { color: var(--purple); }
+.stat-overdue .stat-number { color: var(--red); }
+
+.progress-card {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 16px 20px; margin-bottom: 24px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px),
+    linear-gradient(90deg, var(--paper) 0%, #f6f4ff 100%);
+  border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.progress-text { min-width: 210px; }
+.progress-text strong { font-family: var(--hand); font-size: 22px; color: var(--blue-dark); }
+.progress-text span { display: block; font-size: 13.5px; color: var(--muted); }
+.progress-track { flex: 1; min-width: 180px; height: 12px; border-radius: 999px; background: #e9eaf6; overflow: hidden; }
+.progress-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  transition: width 0.5s ease;
+}
+.progress-pct { font-family: var(--hand); font-size: 26px; font-weight: 700; color: var(--purple-dark); white-space: nowrap; }
+
+/* ---------- 6. Toolbar: filters + search ---------- */
+.toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Filter pills: paper index tabs. */
+.filter-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 650;
+  box-shadow: 0 1px 3px rgba(23, 26, 46, 0.06);
+  transition: all 0.18s ease;
+}
+.filter-pill:hover { border-color: var(--purple); color: var(--purple-dark); transform: translateY(-1px); }
+.filter-pill.active {
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(59, 91, 219, 0.3);
+}
+.filter-count {
+  min-width: 22px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07); font-size: 12px; font-weight: 750; text-align: center;
+}
+.filter-pill.active .filter-count { background: rgba(255, 255, 255, 0.25); }
+.search-box { position: relative; min-width: 240px; flex: 0 1 320px; }
+.search-box input {
+  width: 100%; padding: 10px 14px 10px 38px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-family: inherit; font-size: 15px; color: var(--ink); background: var(--paper);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-box input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(112, 72, 232, 0.14); }
+.search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+.search-hint { font-size: 13px; color: var(--muted); }
+
+/* ---------- 7. Notebook card, table, badges, status ---------- */
+.card {
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.card-head h2 { font-size: 28px; font-weight: 700; color: var(--blue-dark); }
+.card-head p { font-size: 14px; color: var(--muted); }
+
+/* The assignments list is a ruled notebook page:
+   blue ruled lines, a red margin line on the left. */
+.notebook-card {
+  position: relative;
+  padding-left: 56px;
+  background:
+    repeating-linear-gradient(transparent 0 31px, var(--paper-line) 31px 32px),
+    var(--paper);
+  overflow: hidden;
+}
+.notebook-card::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 40px;
+  width: 2px;
+  background: var(--margin-red);
+  box-shadow: 2px 0 0 var(--margin-red-soft);
+  pointer-events: none;
+}
+.notebook-card .card-head { position: relative; z-index: 1; }
+.table-wrapper { overflow-x: auto; margin: 0 -4px; padding: 0 4px; position: relative; z-index: 1; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th {
+  padding: 10px 12px; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); background: rgba(247, 248, 253, 0.85);
+  border-bottom: 1px solid var(--paper-line-strong);
+}
+th:first-child { border-radius: 10px 0 0 10px; }
+th:last-child { border-radius: 0 10px 10px 0; }
+td { padding: 15px 12px; border-bottom: 1px solid var(--paper-line); vertical-align: middle; }
+tbody tr { transition: background-color 0.18s ease; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(238, 242, 255, 0.55); }
+.assignment-title, .description { overflow-wrap: anywhere; }
+/* Each row is a notebook entry: title in handwriting, on a ruled line. */
+.assignment-title { min-width: 140px; font-family: var(--hand); font-size: 23px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+.assignment-title .entry-no {
+  display: inline-block; margin-right: 8px;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px; font-weight: 800; color: var(--purple);
+  background: var(--purple-soft); border-radius: 999px; padding: 2px 8px; vertical-align: middle;
+}
+.description { min-width: 140px; color: var(--pencil); white-space: pre-line; font-size: 14.5px; }
+.description .muted { color: var(--faint); font-style: italic; }
+.nowrap { white-space: nowrap; }
+.cell-label { display: none; }
+.deadline-date { font-weight: 650; }
+.deadline-note { display: block; font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.deadline-note.due-soon { color: var(--amber); }
+.deadline-note.overdue-note { color: var(--red); }
+.deadline-note.ok-note { color: var(--muted); }
+
+.subject-badge {
+  display: inline-block; max-width: 190px;
+  padding: 5px 11px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; line-height: 1.3;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+}
+.subject-0 { background: var(--blue-soft); color: var(--blue-dark); }
+.subject-1 { background: var(--purple-soft); color: var(--purple-dark); }
+.subject-2 { background: var(--teal-soft); color: var(--teal); }
+.subject-3 { background: var(--amber-soft); color: var(--amber); }
+.subject-4 { background: var(--pink-soft); color: var(--pink); }
+.subject-5 { background: var(--green-soft); color: var(--green); }
+
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status-completed { background: var(--green-soft); color: var(--green); }
+.status-pending { background: var(--purple-soft); color: var(--purple-dark); }
+.status-overdue { background: var(--red-soft); color: var(--red); }
+/* Completed entries look ticked off in the notebook. */
+tr.is-completed .assignment-title { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(31, 138, 84, 0.6); text-decoration-thickness: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions form { margin: 0; }
+.row-hidden { display: none; }
+
+.empty-state { padding: 44px 16px; text-align: center; color: var(--muted); }
+.empty-state .empty-icon {
+  width: 64px; height: 64px; margin: 0 auto 14px;
+  display: grid; place-items: center; border-radius: 20px;
+  background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft)); color: var(--purple);
+}
+.empty-state strong { display: block; margin-bottom: 6px; font-family: var(--hand); font-size: 26px; color: var(--ink); }
+.empty-state p { max-width: 420px; margin: 0 auto 18px; }
+
+/* ---------- 8. Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border: none; border-radius: 11px;
+  font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2;
+  color: #fff; text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn:active { transform: translateY(0); }
+.btn-small { padding: 7px 12px; font-size: 13.5px; border-radius: 9px; white-space: nowrap; }
+.btn-primary { background: linear-gradient(90deg, var(--blue), var(--purple)); box-shadow: 0 4px 14px rgba(59, 91, 219, 0.28); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-purple { background: var(--purple); }
+.btn-purple:hover { background: var(--purple-dark); }
+.btn-green { background: var(--green); }
+.btn-green:hover { background: #186b40; }
+.btn-red { background: var(--paper); color: var(--red); border: 1px solid #f3c2c2; }
+.btn-red:hover { background: var(--red-soft); box-shadow: none; }
+.btn-grey { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.btn-grey:hover { background: var(--page-bg); box-shadow: none; }
+.btn-light { color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn-light:hover { background: var(--page-bg); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .filter-pill:focus-visible {
+  outline: 3px solid rgba(112, 72, 232, 0.45); outline-offset: 2px;
+}
+
+/* ---------- 9. Forms (notepad page) and error messages ---------- */
+/* The form card is a fresh notepad page: ruled lines + red margin. */
+.form-card {
+  max-width: 760px; margin: 0 auto;
+  position: relative; overflow: hidden;
+  padding-left: 56px;
+  background:
+    repeating-linear-gradient(transparent 0 31px, var(--paper-line) 31px 32px),
+    var(--paper);
+}
+.form-card::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 40px;
+  width: 2px; background: var(--margin-red);
+  box-shadow: 2px 0 0 var(--margin-red-soft);
+  pointer-events: none;
+}
+.form-card > * { position: relative; z-index: 1; }
+.form-intro { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; margin-bottom: 22px; border-radius: 12px; background: var(--blue-soft); color: var(--blue-dark); font-size: 14.5px; }
+.form-intro svg { flex-shrink: 0; margin-top: 2px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 20px; }
+.form-group { display: flex; flex-direction: column; }
+.full-width { grid-column: 1 / -1; }
+/* Labels in handwriting, like a heading written on the page. */
+.form-group label { margin-bottom: 7px; font-family: var(--hand); font-size: 21px; font-weight: 700; color: var(--ink-soft); }
+.required-mark { color: var(--red); }
+/* Inputs: write on the line — transparent, ruled underline only. */
+.form-group input, .form-group textarea {
+  width: 100%; padding: 8px 4px;
+  border: none; border-bottom: 2px solid var(--paper-line-strong); border-radius: 0;
+  font-family: inherit; font-size: 16px; color: var(--ink); background: transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input[type="date"] { padding: 8px 4px; }
+.form-group textarea {
+  resize: vertical; min-height: 120px; line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--paper-line) 31px 32px);
+}
+.form-group input:hover, .form-group textarea:hover { border-bottom-color: var(--blue); }
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-bottom-color: var(--purple);
+  box-shadow: 0 4px 0 -2px rgba(112, 72, 232, 0.25);
+}
+.hint { margin-top: 5px; font-size: 13px; color: var(--muted); }
+.form-buttons { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.alert {
+  margin-bottom: 20px; padding: 15px 18px;
+  border: 1px solid #f0b8b8; border-left: 5px solid var(--red); border-radius: 11px;
+  color: #8f2323; background: var(--red-soft);
+}
+.alert ul { margin: 6px 0 0; padding-left: 20px; }
+.error-hero { text-align: center; padding: 24px 8px 8px; }
+.error-code { font-family: var(--hand); font-size: 72px; font-weight: 700; letter-spacing: 0; background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.error-hero p { color: var(--muted); margin: 8px auto 20px; max-width: 420px; }
+
+/* ---------- 10. Footer ---------- */
+.footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: center; }
+.footer .hand { font-size: 18px; color: var(--purple-dark); }
+
+/* ---------- 11. Responsive design ---------- */
+@media (max-width: 1200px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 14px 2px; border-bottom: 1px solid var(--paper-line-strong); }
+  td { padding: 5px 0; border-bottom: none; }
+  .assignment-title, .description { min-width: 0; }
+  .cell-label { display: inline-block; min-width: 100px; padding-right: 8px; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .subject-badge { max-width: none; white-space: normal; }
+  .notebook-card, .form-card { padding-left: 40px; }
+  .notebook-card::before, .form-card::before { left: 26px; }
+}
+@media (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .main { padding: 24px 24px 20px; }
+}
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .sidebar { position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
+  .sidebar::after { display: none; }
+  .brand-text span { display: none; }
+  .sidebar-foot { display: none; }
+  .menu { flex-direction: row; flex-wrap: wrap; }
+  .menu-label { display: none; }
+  .main { padding: 20px; }
+  .search-box { flex: 1 1 100%; min-width: 0; }
+}
+@media (max-width: 760px) {
+  .page-header h1 { font-size: 32px; }
+  .card { padding: 18px 16px; }
+  .notebook-card, .form-card { padding-left: 34px; }
+  .notebook-card::before, .form-card::before { left: 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .progress-card { gap: 12px; }
+}
+@media (max-width: 480px) {
+  .main { padding: 14px; }
+  .sidebar { padding: 12px 14px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 14px; }
+  .stat-number { font-size: 34px; }
+  .stat-icon { width: 36px; height: 36px; }
+  .page-header .btn, .form-buttons .btn { flex: 1; }
+  .filter-pill { padding: 7px 11px; font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

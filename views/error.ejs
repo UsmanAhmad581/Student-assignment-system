@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error - Assignment Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#10003;</span>
+        <span class="brand-text">Assignment Manager<span>Student dashboard</span></span>
+      </div>
+      <nav class="menu" aria-label="Main navigation">
+        <span class="menu-label">Menu</span>
+        <a href="/assignments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+        <a href="/assignments/add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Assignment</a>
+      </nav>
+      <div class="sidebar-foot">
+        <strong>Group M</strong>
+        Web Technologies project — add, edit and complete your assignments in one place.
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="page-header">
+        <div>
+          <h1>Something went wrong</h1>
+          <p>The page could not be shown.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card form-card">
+          <div class="error-hero">
+            <div class="error-code">Oops</div>
+            <div class="alert" role="alert" style="text-align: left;">
+              <strong><%= message %></strong>
+            </div>
+            <p>Try going back to the dashboard — your assignments are safe.</p>
+            <a href="/assignments" class="btn btn-primary">Back to Dashboard</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Web Engineering course project · Group M · Built with Node.js, Express, EJS and MongoDB.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
