@@ -21,7 +21,7 @@ Node.js, Express.js, JavaScript, EJS, HTML, CSS, MongoDB, Mongoose (nothing else
 
 ## Requirements
 - Node.js (version 18 or newer)
-- MongoDB installed and running on your computer (default address `127.0.0.1:27017`)
+- MongoDB installed and running on your computer (default address `127.0.0.1:27017`)....
 
 ## Installation and running
 1. Open a terminal in the project folder:
