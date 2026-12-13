@@ -1,7 +1,7 @@
 # Student Assignment Management System
 
 A simple web application where a student can add, edit, delete and complete assignments, and see how many are completed, pending and overdue.
-It was built as a Web Engineering course project.
+It was built as a Web Engineering course project.Might have some erros
 
 ## Features
 - Dashboard with 4 statistic cards: total, completed, pending and overdue assignments
