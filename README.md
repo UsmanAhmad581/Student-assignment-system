@@ -12,7 +12,7 @@ It was built as a Web Engineering course project.Might have some erros
 - Delete an assignment
 - Mark an assignment as completed (the button is only shown while it is pending)
 - Validation: title and subject cannot be empty, the deadline is required, and simple error messages are shown
-- Invalid or unknown assignment IDs show an error page instead of crashing the app
+- Invalid or unknown assignment IDs show an error page instead of crashing the app hee
 - Data is saved in MongoDB, so it is still there after a page refresh or a server restart
 - Responsive design: sidebar layout on large screens, top menu and stacked cards on tablets and phones
 
